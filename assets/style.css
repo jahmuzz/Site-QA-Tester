@@ -1,0 +1,179 @@
+/* 5StarGardens.com - widget test site */
+:root{
+  --green:#2f6b3a; --green-d:#1f4a28; --green-l:#e8f2e6; --cream:#faf7f0;
+  --earth:#8a5a2b; --ink:#23301f; --muted:#667362; --line:#dde5d8; --gold:#f5a623;
+  --radius:10px; --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+img{max-width:100%;height:auto}
+a{color:var(--green)}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em}
+p{margin:0 0 1em}
+.container{max-width:var(--max);margin:0 auto;padding:0 20px}
+.section{padding:48px 0}
+.section.alt{background:var(--cream)}
+.section-title{font-size:1.7rem;text-align:center;margin-bottom:28px}
+
+/* Top bar + header */
+.topbar{background:var(--green-d);color:#fff;font-size:.85rem;padding:8px 0;text-align:center}
+.header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.header .container{display:flex;align-items:center;gap:24px;padding-top:14px;padding-bottom:14px}
+.logo{font-size:1.5rem;font-weight:800;color:var(--green);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--gold)}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{text-decoration:none;color:var(--ink);font-weight:600}
+.nav a:hover,.nav a.active{color:var(--green)}
+.cart{background:var(--green);color:#fff;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:6px;font-size:1.3rem;padding:4px 10px;cursor:pointer}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#cfe6c8,#f3ecd6);padding:70px 0}
+.hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:2.8rem;color:var(--green-d)}
+.hero p{font-size:1.15rem;color:#40513c;max-width:520px}
+.hero-art{font-size:9rem;text-align:center;line-height:1}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--green-d)}
+.btn.outline{background:transparent;color:var(--green);border:2px solid var(--green)}
+
+/* Grids */
+.grid{display:grid;gap:22px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+
+/* Page layouts */
+.with-sidebar{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:start}
+.three-col{display:grid;grid-template-columns:240px 1fr 260px;gap:28px;align-items:start}
+.two-col-7030{display:grid;grid-template-columns:7fr 3fr;gap:32px;align-items:start}
+
+/* Cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card .thumb{background:var(--green-l);font-size:4.5rem;text-align:center;padding:26px 0;line-height:1}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.05rem;margin:0}
+.card h3 a{color:var(--ink);text-decoration:none}
+.price{font-weight:800;color:var(--green-d);font-size:1.1rem}
+.price s{color:var(--muted);font-weight:400;font-size:.9rem;margin-left:6px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:.95rem}
+.stars small{color:var(--muted);letter-spacing:0;margin-left:4px}
+.card .btn{margin-top:auto;text-align:center;padding:9px 14px;font-size:.9rem}
+.cat-card{text-align:center;padding:28px 12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;color:var(--ink);font-weight:700}
+.cat-card .ico{display:block;font-size:3rem;margin-bottom:8px}
+.cat-card:hover{border-color:var(--green);box-shadow:0 4px 14px rgba(0,0,0,.07)}
+
+/* Sidebar blocks */
+.side-box{border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:20px;background:#fff}
+.side-box h4{font-size:1rem;margin-bottom:10px}
+.side-box ul{list-style:none;margin:0;padding:0}
+.side-box li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.side-box li:last-child{border:0}
+.side-box label{display:flex;gap:8px;align-items:center}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+select,input[type=text],input[type=email]{padding:9px 12px;border:1px solid var(--line);border-radius:6px;font-size:1rem;max-width:100%}
+
+/* Product detail */
+.crumbs{font-size:.88rem;color:var(--muted);margin-bottom:18px}
+.crumbs a{color:var(--muted)}
+.product-hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.product-img{background:var(--green-l);border-radius:var(--radius);font-size:11rem;text-align:center;padding:40px 0;line-height:1}
+.product-info h1{font-size:2rem}
+.product-info .price{font-size:1.7rem}
+.qty{display:flex;gap:12px;margin:18px 0}
+.qty input{width:70px;padding:10px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:20px;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:12px 18px;font-size:1rem;font-weight:600;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--green);border-color:var(--green)}
+.tab-panel{display:none}
+.tab-panel.on{display:block}
+
+/* Blog / misc */
+.post .thumb{font-size:3.5rem;background:var(--cream)}
+.newsletter{background:var(--green);color:#fff;text-align:center;padding:44px 0}
+.newsletter form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.newsletter input{min-width:260px}
+.newsletter .btn{background:var(--gold);color:#23301f}
+
+/* Footer */
+.footer{background:#17301c;color:#cfe0cb;padding:44px 0 20px;font-size:.93rem}
+.footer .grid{grid-template-columns:2fr 1fr 1fr 1fr}
+.footer h4{color:#fff}
+.footer a{color:#cfe0cb;text-decoration:none;display:block;padding:3px 0}
+.footer .copy{border-top:1px solid #2c4a31;margin-top:28px;padding-top:16px;text-align:center;font-size:.85rem}
+
+/* ================= WIDGET SLOTS =================
+   Replace the .slot-label contents with your widget embed code. */
+.widget-slot{border:2px dashed #e07b00;background:repeating-linear-gradient(45deg,#fff8ec,#fff8ec 10px,#fff1d9 10px,#fff1d9 20px);border-radius:var(--radius);padding:12px;min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;margin:0}
+.widget-slot.tall{min-height:260px}
+.widget-slot.short{min-height:70px}
+.widget-slot .slot-label{font:600 .8rem/1.3 ui-monospace,Consolas,monospace;color:#a85a00;background:#fff;border:1px solid #e07b00;padding:4px 8px;border-radius:4px}
+.slot-wrap{margin-top:24px;margin-bottom:24px}
+.slot-wrap.flush{margin-top:0;margin-bottom:0}
+body.slots-off .widget-slot{border:0;background:none;min-height:0;padding:0}
+body.slots-off .widget-slot .slot-label{display:none}
+
+/* Dev badge */
+#devbar{position:fixed;left:12px;bottom:12px;z-index:9999;background:#111;color:#fff;font:12px/1 ui-monospace,Consolas,monospace;padding:8px 10px;border-radius:8px;display:flex;gap:10px;align-items:center;opacity:.92}
+#devbar button{background:#e07b00;color:#fff;border:0;border-radius:4px;padding:4px 8px;font:inherit;cursor:pointer}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .three-col{grid-template-columns:220px 1fr}
+  .three-col > aside:last-child{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .hero h1{font-size:2.3rem}
+  .hero-art{font-size:7rem}
+  .footer .grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .menu-btn{display:block;margin-left:auto}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 20px}
+  .nav.open{display:flex}
+  .nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .cart{display:none}
+  .hero{padding:44px 0}
+  .hero .container,.product-hero,.with-sidebar,.three-col,.two-col-7030{grid-template-columns:1fr}
+  .three-col > aside:last-child{grid-template-columns:1fr}
+  .hero-art{font-size:5rem}
+  .hero h1{font-size:2rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .product-img{font-size:7rem}
+  .section{padding:34px 0}
+}
+@media (max-width:480px){
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .footer .grid{grid-template-columns:1fr}
+  .container{padding:0 14px}
+}
+
+/* ================= DARK MODE (toggle in dev bar) ================= */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e6efe3; --muted:#9db39a; --line:#33463a; --cream:#1b2a1f; --green-l:#24382a;
+  --green:#6fbf7e; --green-d:#8fd49c;
+}
+html[data-theme="dark"] body{background:#121c15}
+html[data-theme="dark"] .header,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .cat-card,
+html[data-theme="dark"] .side-box{background:#18251c}
+html[data-theme="dark"] .nav{background:#18251c}
+html[data-theme="dark"] .hero{background:linear-gradient(135deg,#1e3324,#2a2a1c)}
+html[data-theme="dark"] .hero p{color:#c4d6c0}
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .cart{background:#2f6b3a;color:#fff}
+html[data-theme="dark"] .btn:hover{background:#3a8248}
+html[data-theme="dark"] .btn.outline{background:transparent;color:var(--green);border-color:var(--green)}
+html[data-theme="dark"] .newsletter{background:#1f4a28}
+html[data-theme="dark"] .newsletter .btn{background:var(--gold);color:#23301f}
+html[data-theme="dark"] select,
+html[data-theme="dark"] input[type=text],
+html[data-theme="dark"] input[type=email],
+html[data-theme="dark"] input[type=number]{background:#18251c;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .card h3 a{color:var(--ink)}
+html[data-theme="dark"] .footer{background:#0c140e}
+html[data-theme="dark"] .widget-slot{background:repeating-linear-gradient(45deg,#2a2112,#2a2112 10px,#33281a 10px,#33281a 20px)}
+html[data-theme="dark"] .widget-slot .slot-label{background:#1a1a1a;color:#ffb347}
+html[data-theme="dark"] body.slots-off .widget-slot{background:none}
