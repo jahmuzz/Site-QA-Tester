@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Review snippet placement mockups</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f3;font-family:Inter,Segoe UI,Arial,sans-serif;color:#14171c}
+header{padding:36px 48px 8px}
+h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;color:#5b6270;font-size:15px;max-width:1000px}
+section{margin:28px 48px 56px;background:#fff;border-radius:16px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+section h2{margin:0 0 4px;font-size:20px}
+section .why{margin:0 0 8px;color:#444c59;font-size:14.5px;max-width:1000px;line-height:1.5}
+.spec{display:inline-block;margin:0 0 18px;padding:4px 10px;border-radius:6px;background:#fdecf2;color:#b8104a;font-size:12.5px;font-weight:600}
+.row{display:flex;gap:28px;align-items:flex-start}
+.col small{display:block;margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7a8290}
+.view{overflow:hidden;border-radius:10px;border:1px solid #dfe3e8;background:#fff;position:relative}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.abs{position:absolute}
+.clip{position:absolute;left:0;overflow:hidden}
+.tag{position:absolute;background:#e5195f;color:#fff;font:700 15px Arial;padding:5px 12px;border-radius:20px;white-space:nowrap;transform-origin:0 100%}
+
+/* ===== snippet ===== */
+.snip{position:absolute;transform-origin:0 0;background:var(--bg);color:var(--fg);font-family:var(--ff);overflow:hidden;border:var(--bd);box-shadow:var(--sh)}
+.snip .stars{color:var(--star);letter-spacing:-2px;line-height:1}
+.snip .ty{font-style:italic;color:var(--mut)}
+.snip svg.logo{opacity:var(--lo);color:var(--logoC)}
+.snip svg.ar{color:var(--fg)}
+.snip.wide{border-radius:44px;padding:44px 52px}
+.snip.wide .top{display:flex;align-items:center;gap:16px}
+.snip.wide .stars{font-size:46px}.snip.wide .nm{font-size:36px}
+.snip.wide .ty{font-size:28px;margin-top:2px}
+.snip.wide .q{font-size:44px;line-height:1.15;margin-top:20px}
+.snip.wide .arr{position:absolute;left:84px;bottom:30px;display:flex;gap:56px}
+.snip.wide svg.ar{width:30px;height:38px}
+.snip.wide svg.logo{position:absolute;right:46px;bottom:26px;width:64px;height:64px}
+.snip.slim{border-radius:34px;padding:0 48px;display:grid;grid-template-columns:330px 1fr 170px;align-items:center;gap:36px}
+.snip.slim .stars{font-size:34px}.snip.slim .nm{font-size:28px;margin-top:8px}
+.snip.slim .ty{font-size:22px;margin-top:2px}
+.snip.slim .q{font-size:36px;line-height:1.2}
+.snip.slim .r{display:flex;align-items:center;gap:34px;justify-content:flex-end}
+.snip.slim svg.ar{width:26px;height:34px}
+.snip.slim svg.logo{width:58px;height:58px;margin-left:8px}
+</style></head>
+<body>
+<header>
+  <h1>Review snippet — intentional placements</h1>
+  <p>Pink = the new snippet. Left: full page for context. Right: close-up. Everything else is the original screenshot; some content is nudged down to make room, as it would reflow in real code. Quotes are placeholder copy from each page's own reviews.</p>
+</header>
+<div id="app"></div>
+
+<script>
+const STAR='★★★★★';
+const ar=`<svg class="ar" viewBox="0 0 34 42" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 6 21l18 17"/></svg><svg class="ar" viewBox="0 0 34 42" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l18 17-18 17"/></svg>`;
+const logo=`<svg class="logo" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><path d="M50 8l12 28 30 3-23 20 7 30-26-16-26 16 7-30L8 39l30-3z"/><path d="M20 84 82 18" stroke-width="6"/></svg>`;
+function snip(c){
+  const st=`--bg:${c.bg};--fg:${c.fg};--star:${c.star};--mut:${c.mut};--ff:${c.ff};--lo:${c.lo};--logoC:${c.logoC};--bd:${c.bd||'none'};--sh:${c.sh};left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;transform:scale(${c.s})`;
+  if(c.layout==='slim') return `<div class="snip slim" style="${st}"><div><div class="stars">${STAR}</div><div class="nm">${c.name}</div><div class="ty">${c.type}</div></div><div class="q">${c.q}</div><div class="r">${ar}${logo}</div></div>`;
+  return `<div class="snip wide" style="${st}"><div class="top"><span class="stars">${STAR}</span><span class="nm">${c.name}</span></div><div class="ty">${c.type}</div><div class="q">${c.q}</div><div class="arr">${ar}</div>${logo}</div>`;
+}
+const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
+const crop=(src,W,x,y,w,h,t,l)=>`<div class="clip" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"><img src="${src}" style="position:absolute;left:${-x}px;top:${-y}px;width:${W}px;max-width:none"></div>`;
+
+const pages=[
+{ title:'1 · Vora homepage — wide snippet inside "Our Customers Love Us!"',
+  why:'The panel only had a rating and a button — no actual review text. The snippet now sits between the heading/rating and the CTA, stretched to the full width of the panel, so the sequence reads: claim → proof → action. Heading and rating are lifted slightly to make room.',
+  spec:'1 column · wide · ~430px × 138px · serif, navy stars',
+  img:'4.webp', W:1440, full:260, close:{w:900,y:1040,h:640}, gap:0,
+  extra:()=>`<div class="abs" style="left:36px;top:1150px;width:464px;height:400px;background:#f5f4f2"></div>`
+     +crop('4.webp',1440,40,1222,455,128,1150,40)+crop('4.webp',1440,40,1372,455,66,1288,40)+crop('4.webp',1440,170,1446,200,54,1536,170),
+  card:{layout:'wide',x:53,y:1372,w:1000,h:320,s:.43,bg:'#fff',fg:'#111b2e',star:'#111b2e',mut:'#6a7080',ff:'Georgia,serif',lo:.65,logoC:'#111b2e',sh:'0 8px 40px rgba(0,0,0,.18)',name:'Sara H.',type:'Fashion review',q:'“Quality that exceeded my expectations.”'},
+  tagAt:[53,1362] },
+{ title:'2 · 5starshades product page — slim, one column, in the buy box',
+  why:'The right column stops right after "Secure transaction" while the gallery runs longer, leaving a dead zone beside the product photo. The snippet fills it directly under ADD TO CART — reassurance at the moment of decision — and the review is product-matched. One column only: at buy-box width a second column would shrink the quote to unreadable.',
+  spec:'1 column · slim · 710px × 108px · under the CTA · tabs reflow ~40px down',
+  img:'5.webp', W:1240, full:260, close:{w:880,y:420,h:300}, gap:40, slice:622,
+  extra:()=>'',
+  card:{layout:'slim',x:457,y:552,w:1420,h:216,s:.5,bg:'#fff',fg:'#111',star:'#F07C00',mut:'#6d6d6d',ff:'Arial,sans-serif',lo:.55,logoC:'#888',bd:'1px solid #e4e6ea',sh:'0 3px 16px rgba(0,0,0,.10)',name:'Brooke E.',type:'Midnight Aviators',q:'“Came so quickly and absolutely gorgeous. Would shop again!”'},
+  tagAt:[1100,538] },
+{ title:'3 · Vora product page — same slim, one-column logic',
+  why:'Same system on a different theme: the card takes on navy stars and the serif, and its review type shows the product it is about. Reusing one slot across product pages keeps the placement feeling designed, not dropped in.',
+  spec:'1 column · slim · 695px × 106px · under the CTA · tabs reflow ~40px down',
+  img:'7.webp', W:1160, full:260, close:{w:880,y:500,h:300}, gap:40, slice:672,
+  extra:()=>'',
+  card:{layout:'slim',x:418,y:598,w:1420,h:216,s:.4894,bg:'#fff',fg:'#111b2e',star:'#111b2e',mut:'#6a7080',ff:'Georgia,serif',lo:.65,logoC:'#111b2e',bd:'1px solid #e4e6ea',sh:'0 3px 16px rgba(0,0,0,.10)',name:'Brooke E.',type:'Penelope Cropped Tee',q:'“Such a versatile wardrobe staple. Soft and breathable.”'},
+  tagAt:[1040,584] }
+];
+
+const app=document.getElementById('app');
+async function build(p){
+  const im=await load(p.img), H=im.naturalHeight/im.naturalWidth*p.W, T=H+p.gap;
+  function view(w,y,h){
+    const k=w/p.W, d=document.createElement('div');d.className='view';d.style.width=w+'px';d.style.height=(h*k)+'px';
+    let body;
+    if(p.slice) body=`<div class="clip" style="top:0;width:${p.W}px;height:${p.slice}px"><img src="${p.img}" style="width:${p.W}px;max-width:none;display:block"></div>
+      <div class="clip" style="top:${p.slice+p.gap}px;width:${p.W}px;height:${H-p.slice}px"><img src="${p.img}" style="width:${p.W}px;max-width:none;display:block;margin-top:${-p.slice}px"></div>`;
+    else body=`<img src="${p.img}" style="width:${p.W}px;max-width:none;display:block">`;
+    d.innerHTML=`<div class="stage" style="width:${p.W}px;height:${T}px;transform:translateY(${-y*k}px) scale(${k})">${body}${p.extra()}${snip(p.card)}<div class="tag" style="left:${p.tagAt[0]}px;top:${p.tagAt[1]}px;transform:scale(${Math.max(1,.55/k)})">NEW</div></div>`;
+    return d;
+  }
+  const s=document.createElement('section');
+  s.innerHTML=`<h2>${p.title}</h2><p class="why">${p.why}</p><div class="spec">${p.spec}</div><div class="row"><div class="col"><small>Full page</small></div><div class="col"><small>Close-up</small></div></div>`;
+  const cols=s.querySelectorAll('.col');
+  cols[0].appendChild(view(p.full,0,T));
+  cols[1].appendChild(view(p.close.w,p.close.y,p.close.h));
+  return s;
+}
+(async()=>{for(const p of pages) app.appendChild(await build(p));})();
+</script>
+</body></html>
